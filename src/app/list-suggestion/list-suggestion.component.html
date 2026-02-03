@@ -1,0 +1,30 @@
+
+
+<br />
+<br />
+<div class="input-group">
+  <div class="input-group-prepend">
+    <span class="input-group-text">Search</span>
+  </div>
+  <input type="text" aria-label="First name" class="form-control">
+  
+</div>
+<br />
+<div class="row">
+  <div class="card" style="width: 18rem" *ngFor="let a of suggestions">
+    <div class="card-body">
+      <h5 class="card-title">{{ a.title }}</h5>
+      <p class="card-text">
+        {{ a.date | date }}
+      </p>
+    <div *ngIf="a.status=='acceptee' || a.status=='en_attente'">
+      <button class="btn btn-danger">Like</button>
+         <button class="btn btn-success">Ajouter aux favoris</button>
+         </div>
+    </div>
+  </div>
+</div>
+
+<br />
+<br />
+<br />
