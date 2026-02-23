@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { SuggestionService } from '../Services/suggestion.service';
 import { Router } from '@angular/router';
+import { Suggestion } from '../models/suggestion';
 @Component({
   selector: 'app-update',
   templateUrl: './update.component.html',
@@ -17,6 +18,7 @@ export class UpdateComponent implements OnInit {
     private router: Router,
     private act: ActivatedRoute,
   ) {}
+
 
   categorie: string[] = ['sante', 'sport', 'education'];
 
@@ -37,11 +39,17 @@ export class UpdateComponent implements OnInit {
       date: new FormControl(new Date(), Validators.required),
       status: new FormControl('', [
         Validators.required,
-        Validators.pattern('en-attente'),
+        Validators.pattern('acceptee'),
       ]),
     });
-  }
 
+    this.suggservice.getsugg(this.id).subscribe((data:any)=>{
+      this.listsugg=data
+      this.suggform.patchValue(this.listsugg as any)
+console.log(data)
+    })
+  }
+  listsugg:Suggestion=new Suggestion
   get description() {
     return this.suggform.get('description');
   }
@@ -49,6 +57,8 @@ export class UpdateComponent implements OnInit {
   update() {
     this.suggservice.updatesugg(this.id, this.suggform.value).subscribe(() => {
       console.log('updeted');
+
+      this.router.navigate(['/list']);
     });
   }
 }
