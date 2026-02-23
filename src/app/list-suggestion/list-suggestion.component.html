@@ -1,26 +1,36 @@
-
-
 <br />
 <br />
 <div class="input-group">
   <div class="input-group-prepend">
     <span class="input-group-text">Search</span>
   </div>
-  <input type="text" aria-label="First name" class="form-control">
-  
+  <input
+    type="text"
+    aria-label="First name"
+    [(ngModel)]="search"
+    class="form-control"
+  />
 </div>
 <br />
 <div class="row">
-  <div class="card" style="width: 18rem" *ngFor="let a of suggestions">
+  <div class="card m-3" style="width: 18rem" *ngFor="let a of searchbytitle()">
     <div class="card-body">
       <h5 class="card-title">{{ a.title }}</h5>
       <p class="card-text">
         {{ a.date | date }}
       </p>
-    <div *ngIf="a.status=='acceptee' || a.status=='en_attente'">
-      <button class="btn btn-danger">Like</button>
-         <button class="btn btn-success">Ajouter aux favoris</button>
-         </div>
+
+      <p class="card-text">
+        {{ a.nbLikes }}
+      </p>
+      <div *ngIf="a.status == 'acceptee' || a.status == 'en_attente'">
+        <button class="btn btn-primary" (click)="like(a)">Like</button>
+        <button class="btn btn-success" (click)="ajouter(a)">
+          Ajouter aux favoris
+        </button>
+        <button class="btn btn-danger" (click)="deletesugg(a.id)">Delete</button>
+         <button class="btn btn-danger" [routerLink]="['/update',a.id]">update</button>
+      </div>
     </div>
   </div>
 </div>
